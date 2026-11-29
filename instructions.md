@@ -35,6 +35,8 @@ Record deposits, withdrawals, transfers, buys and sells in each of your wallets,
 
 **Reports** produces Form 8949 and Schedule D as filled PDFs, a Complete Tax Report and your transaction history. For 2025 and later, each exchange's sales go into the boxes its own Form 1099-DA uses. If the 1099-DA your exchange sends reports a sale in another box, set **Broker form** on that transaction. If its figures differ and your transaction is right, you make the correction by hand on Form 8949, as BitcoinTX doesn't store a broker's figures: the Complete Tax Report's page "If your Form 1099-DA differs" says how.
 
+If you open the **Web UI** at the server's `.local` address or one of its IP addresses, other services you open at that same address receive BitcoinTX's login cookie from your browser. This only matters if you open other services there too. To keep the cookie to BitcoinTX, give the **Web UI** a private domain and open BitcoinTX there, or, if you reach it another way, switch off its `.local` and IP addresses in the **Web UI**'s gateway tables on BitcoinTX's **Interfaces** tab ([Shared Addresses and Browser Cookies](https://docs.start9.com/start-os/interfaces.html#shared-addresses-and-browser-cookies)). Either way, first log out at the old address (**Settings > Account > Logout**). The **MCP API** is the same server: after switching addresses off, run **Connect an AI Assistant** again and update `BTCTX_URL` in your AI app.
+
 BitcoinTX is software, not tax, legal or financial advice. It works from the records you enter: check its figures with a tax professional before you file.
 
 ### Privacy and your own node
@@ -78,7 +80,7 @@ The connector's version, after `btctx-mcp==` in your AI app's configuration, sho
 - **Price Source & Privacy**: where BitcoinTX gets Bitcoin prices, as above. BitcoinTX restarts to apply it.
 - **Connect an AI Assistant**: everything an AI client needs, as above.
 - **Recalculate Ledger**: rebuilds every lot and gain from your transactions, like **Settings > Account > Recalculate Ledger** in the app. Your transactions are not changed. Before you run it, open **Settings > Ledger Review** in the app: it lists every figure a recalculation would change. When an update changes how BitcoinTX calculates some gains, StartOS asks for it under **Tasks** on BitcoinTX's page, once (and again after a restore, until you have run it). If you recalculated in the app instead, dismiss the task there: its trash icon, then **Dismiss**.
-- **Set Login Credentials**: if you are locked out, stop BitcoinTX and run it: it sets the username back to `admin` with a new random password. Your transactions are not touched.
+- **Set Login Credentials**: if you are locked out, stop BitcoinTX and run it: it sets the username back to `admin` with a new random password and signs out every browser. An AI key you created keeps working: revoke it in **Settings > Connect an AI Assistant** in the app if someone else may have it. Your transactions are not touched.
 
 ## Limitations
 
