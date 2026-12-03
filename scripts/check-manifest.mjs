@@ -31,8 +31,13 @@ if (existsSync(versionFile)) {
   const appVersion = readFileSync(versionFile, 'utf8').trim()
   check(upstream === appVersion, `package version ${m.version} doesn't match VERSION ${appVersion}`)
 }
+// The mirror's copy carries the image's digest beside the tag (BTCTX-MCP's
+// scripts/image_digest.py); BTCTX-MCP's startos/ has the plain tag
 const tag = m.images?.main?.source?.dockerTag
-check(tag === `ghcr.io/digimonk73/btctx-mcp:v${upstream}`, `image ${tag} is not v${upstream}`)
+check(
+  tag?.replace(/@sha256:[0-9a-f]{64}$/, '') === `ghcr.io/digimonk73/btctx-mcp:v${upstream}`,
+  `image ${tag} is not v${upstream}`,
+)
 check(
   JSON.stringify([...(m.images?.main?.arch ?? [])].sort()) === '["aarch64","x86_64"]',
   `arch must be x86_64 + aarch64, got ${m.images?.main?.arch}`,

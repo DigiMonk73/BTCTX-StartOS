@@ -24,7 +24,8 @@ export const manifest = setupManifest({
       source: {
         // Must be v<VERSION> of the repository root (checked by
         // backend/tests/test_versions_agree.py); published by image.yml.
-        dockerTag: 'ghcr.io/digimonk73/btctx-mcp:v2.0.3',
+        dockerTag:
+          'ghcr.io/digimonk73/btctx-mcp:v2.0.4@sha256:12f7f8ea58d7fa00373a5f9f987d433021110690b6bb9cc0832cb46ff0532260',
       },
       arch: ['x86_64', 'aarch64'],
     },
