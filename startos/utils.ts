@@ -17,7 +17,7 @@ export const appEnv = {
 /** The `main` volume at /data, as the app expects it. */
 export function mainMounts() {
   return sdk.Mounts.of().mountVolume({
-    volumeId: 'main',
+    volume: sdk.volumes.main,
     subpath: null,
     mountpoint: '/data',
     readonly: false,
