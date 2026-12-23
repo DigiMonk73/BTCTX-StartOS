@@ -27,6 +27,11 @@ bare clone with no workspace, the full guide is at <https://docs.start9.com/pack
   the package is translated (the i18n dictionaries, the release notes in `versions/`,
   the store listing): the app is English-only, so a translated name points at a screen
   that doesn't exist.
+- **Never quote the owner's own words** anywhere in the package (a comment, a doc,
+  the release notes) or in what is posted about it on GitHub: an approval or a decision
+  is recorded as `Approved by the owner, <date> <time> Central, in the project chat`
+  (or where it was given), then one line, in your own words, on exactly what was
+  approved (BTCTX-MCP's `docs/HOW-CHANGES-FLOW.md`, "Working through GitHub").
 - **Release notes** (`versions/`) keep Start9's rule
   ([Versions](https://docs.start9.com/packaging/versions.html), "Release Notes"), never
   restated here, and add ours: each `tax-figures` fix (BTCTX-MCP's label for a figure

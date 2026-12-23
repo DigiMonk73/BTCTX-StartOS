@@ -8,9 +8,9 @@ import { PriceSource, storeJson } from './fileModels/store.json'
 import { sdk } from './sdk'
 
 // The optional dependencies (dependencies.ts), reached over the
-// StartOS bridge (10.0.3.1:<assigned port>, plain http inside the server):
-// no certificate, no LAN address that can change. Host ids and internal
-// ports come from their packages, the stable contract.
+// StartOS bridge (startos.internal:<assigned port>, plain http inside the
+// server): no certificate, no LAN address that can change. Host ids and
+// internal ports come from their packages, the stable contract.
 export const MEMPOOL = {
   packageId: 'mempool',
   hostId: mempoolHostId,

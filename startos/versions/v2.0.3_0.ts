@@ -9,11 +9,11 @@ const CHANGELOG =
  * empty, so it is bumped in place (Start9's versions.md). Its own migration
  * isn't empty: it raises Recalculate Ledger once (init/recalculateTask.ts),
  * since #950's holding period reaches a saved sale only through a
- * recalculation (the owner, 2026-11-28, on #972: "Yes, show the task"). So
- * 2.0.4:0 couldn't bump it in place: the migration stays here, with the
- * version that brought it (Start9's versions.md, "When to Create a New
- * Version File"), and an install older than 2.0.3:0 still gets the task on
- * its way to current. The notes cover what changed since 2.0.2:0, which the community
+ * recalculation (decided by the owner, 2026-11-28, on #972: the task is
+ * shown). So 2.0.4:0 couldn't bump it in place: the migration stays here,
+ * with the version that brought it (Start9's versions.md, "When to Create a
+ * New Version File"), and an install older than 2.0.3:0 still gets the task
+ * on its way to current. The notes cover what changed since 2.0.2:0, which the community
  * registry serves: what to do after updating, that 2026's IRS forms are still
  * the drafts, each tax-figures fix with what the user saw, which tax years
  * and what to do, the other fixes and the known issues. Start9's rule: what a
