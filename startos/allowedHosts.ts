@@ -55,53 +55,33 @@ function logDroppedHostnameOnce(trimmed: string): void {
   )
 }
 
+function parseHostnameToken(input: string): string | null {
+  if (/[\s/@?#\\,]/.test(input)) return null
+  const candidate = input.includes(':')
+    ? `[${input.replace(/^\[(.+)\]$/, '$1').split('%', 1)[0]}]`
+    : input
+  try {
+    const hostname = new URL(`http://${candidate}`).hostname
+    const token = hostname.replace(/\.+$/, '')
+    return /^(?:[a-z0-9_.-]+|\[[0-9a-f:]+\])$/.test(token) ? token : null
+  } catch {
+    return null
+  }
+}
+
 /**
- * Normalizes one hostname from StartOS into the form backend/security_headers.py
- * reads from BTCTX_ALLOWED_HOSTS: lowercase ASCII (punycode for non-ASCII
- * domains), canonical bracketed IPv6 without a zone id, and no trailing dot.
- * Returns null for loopback names or anything that is not a bare host (logging
- * each dropped unusable non-empty value once).
+ * One BTCTX_ALLOWED_HOSTS entry in ASCII or canonical bracketed IPv6.
+ * Omits implicit loopback names and unusable hostnames.
  */
 export function normalizeHostname(raw: string): string | null {
   const trimmed = raw.trim().replace(/\.+$/, '')
   if (!trimmed) return null
-  if (/[\s/@?#\\,]/.test(trimmed)) {
+  const token = parseHostnameToken(trimmed)
+  if (!token) {
     logDroppedHostnameOnce(trimmed)
     return null
   }
-
-  let candidate = trimmed
-  if (trimmed.startsWith('[') && trimmed.endsWith(']')) {
-    candidate = `[${trimmed.slice(1, -1).split('%')[0]}]`
-  } else if (trimmed.indexOf(':') !== trimmed.lastIndexOf(':')) {
-    candidate = `[${trimmed.split('%')[0]}]`
-  }
-
-  let parsed: URL
-  try {
-    parsed = new URL(`http://${candidate}`)
-  } catch {
-    logDroppedHostnameOnce(trimmed)
-    return null
-  }
-  if (
-    parsed.pathname !== '/' ||
-    parsed.port !== '' ||
-    parsed.username !== '' ||
-    parsed.password !== '' ||
-    parsed.search !== '' ||
-    parsed.hash !== ''
-  ) {
-    logDroppedHostnameOnce(trimmed)
-    return null
-  }
-  const host = parsed.hostname.replace(/\.+$/, '')
-  if (!host) {
-    logDroppedHostnameOnce(trimmed)
-    return null
-  }
-  if (LOCAL_NAMES.has(host)) return null
-  return host
+  return LOCAL_NAMES.has(token) ? null : token
 }
 
 /**
